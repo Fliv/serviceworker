@@ -4,7 +4,8 @@ const ASSETS_TO_CACHE = [
     './index.html',
     './style.css',
     './offline.html',
-    './app.js' // It's good practice to cache the registering script too if needed, though usually not strictly necessary for the SW itself to run.
+    './app.js', // It's good practice to cache the registering script too if needed, though usually not strictly necessary for the SW itself to run.
+    './script.js'
 ];
 
 // Install Event: Cache critical assets
