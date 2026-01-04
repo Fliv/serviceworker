@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Service Worker Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Antigravity App</h1>
+        <p>Experience the web, even when the connection drops.</p>
+        <div id="connectionscan" class="status-indicator">Online</div>
+    </header>
+
+    <div class="container">
+        <div class="card">
+            <h2>Seamless Caching</h2>
+            <p>This content is served from the network when possible, but cached instantly for offline access. Try turning off your wifi!</p>
+        </div>
+        <div class="card">
+            <h2>Offline Fallback</h2>
+            <p>If you navigate to a page that isn't cached while offline, our Service Worker catches you with a beautiful fallback page.</p>
+            <a href="non-existent.html" class="btn">Test 404/Offline</a>
+        </div>
+        <div class="card">
+            <h2>Lightning Fast</h2>
+            <p>Service workers act as a proxy, enabling advanced caching strategies that make your app feel native and responsive.</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+    <script>
+        // Simple connection status checker for demo purposes
+        function updateStatus() {
+            const status = document.getElementById('connectionscan');
+            if (navigator.onLine) {
+                status.textContent = 'Online';
+                status.classList.remove('offline');
+            } else {
+                status.textContent = 'Offline';
+                status.classList.add('offline');
+            }
+        }
+        window.addEventListener('online', updateStatus);
+        window.addEventListener('offline', updateStatus);
+        updateStatus();
+    </script>
+</body>
+</html>

@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>You are Offline</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <header>
+        <span class="offline-icon">📡</span>
+        <h1>Connection Lost</h1>
+        <p>It looks like you've ventured into the unknown. Don't worry, we're ready for you when you come back.</p>
+        <div class="status-indicator offline">Offline Mode</div>
+    </header>
+
+    <div class="container">
+        <div class="card" style="text-align: center; grid-column: 1 / -1;">
+            <h2>No Internet? No Problem.</h2>
+            <p>This is a custom offline fallback page served by the Service Worker.</p>
+            <p>Please check your internet connection and try again.</p>
+            <button onclick="window.location.reload()" class="btn">Try Reconnecting</button>
+            <br>
+            <a href="index.html" class="btn"
+                style="background: transparent; border: 1px solid var(--glass-border); margin-top: 1rem;">Go Home</a>
+        </div>
+    </div>
+</body>
+
+</html>
